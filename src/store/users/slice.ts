@@ -1,5 +1,6 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
+export type userId = string;
 export interface User {
   name: string;
   email: string;
@@ -8,7 +9,7 @@ export interface User {
 }
 
 export interface UserWithId extends User {
-  id: string;
+  id: userId;
 }
 
 const initialState: UserWithId[] = [
@@ -121,7 +122,15 @@ const initialState: UserWithId[] = [
 export const usersSlice = createSlice({
   name: "users",
   initialState,
-  reducers: {},
+  reducers: {
+    deleteUserById: (state, action: PayloadAction<userId>) => {
+      const id = action.payload;
+      const filtrado = state.filter((user) => {return (user.id !== id);});
+      return filtrado
+      
+    },
+  },
 });
 
-export default usersSlice.reducer
+export default usersSlice.reducer;
+export const {deleteUserById} = usersSlice.actions

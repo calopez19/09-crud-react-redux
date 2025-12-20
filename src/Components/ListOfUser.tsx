@@ -9,18 +9,22 @@ import {
   TableRow,
   Card,
   Badge,
-  Title
+  Title,
 } from "@tremor/react";
-import { useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "../hooks/store";
+import { deleteUserById, type userId } from "../store/users/slice";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
- 
-
 export function ListOfUsers() {
-  const users = useSelector(state => state.users)
+  const dispatch = useAppDispatch();
+
+  const deleteHandler = (id: userId) => {
+    dispatch(deleteUserById(id));
+  };
+  const users = useAppSelector((state) => state.users);
   return (
     <>
       <Card>
@@ -68,15 +72,23 @@ export function ListOfUsers() {
                   {item.status}
                 </span>
               </TableCell>
-              <TableCell style={{display: 'flex', gap: '2px', alignItems: 'center'}}>
-                <img src={`https://unavatar.io/github/${item.github}`} alt={item.name} style={{height: '24px', borderRadius: '50%'}}/>
+              <TableCell
+                style={{ display: "flex", gap: "2px", alignItems: "center" }}
+              >
+                <img
+                  src={`https://unavatar.io/github/${item.github}`}
+                  alt={item.name}
+                  style={{ height: "24px", borderRadius: "50%" }}
+                />
                 {item.github}
               </TableCell>
               <TableCell>
                 <button type="button">
-                  <IconEdit/>
+                  <IconEdit />
                 </button>
-                <button type="button"><IconTrash/></button>
+                <button type="button" onClick={() => deleteHandler(item.id)}>
+                  <IconTrash />
+                </button>
               </TableCell>
             </TableRow>
           ))}
